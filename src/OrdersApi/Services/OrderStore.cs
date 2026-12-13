@@ -15,5 +15,13 @@ public class OrderStore
 
     public Order? Find(int id) => _orders.FirstOrDefault(o => o.Id == id);
 
+    public Order Add(CreateOrderRequest request)
+    {
+        var id = _orders.Count + 1;
+        var order = new Order(id, request.CustomerName, request.ProductSku, request.Quantity, DateTime.UtcNow);
+        _orders.Add(order);
+        return order;
+    }
+
     public bool Remove(int id) => _orders.RemoveAll(o => o.Id == id) > 0;
 }
