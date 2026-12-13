@@ -18,6 +18,13 @@ public class OrdersController(OrderStore store) : ControllerBase
         return order is null ? NotFound() : order;
     }
 
+    [HttpPost]
+    public ActionResult<Order> Create(CreateOrderRequest request)
+    {
+        var order = store.Add(request);
+        return CreatedAtAction(nameof(GetById), new { id = order.Id }, order);
+    }
+
     [HttpDelete("{id:int}")]
     public IActionResult Delete(int id) => store.Remove(id) ? NoContent() : NotFound();
 }

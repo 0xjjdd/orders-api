@@ -11,4 +11,5 @@ dotnet test
 |---|---|---|
 | GET | `/api/orders` | all orders |
 | GET | `/api/orders/{id}` | one order |
+| POST | `/api/orders` | create an order |
 | DELETE | `/api/orders/{id}` | remove an order |
